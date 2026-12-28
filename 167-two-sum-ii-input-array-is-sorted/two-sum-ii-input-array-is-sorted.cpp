@@ -8,7 +8,7 @@ public:
             arr.push_back({nums[i],i});
         }
 
-        sort(arr.begin(), arr.end());
+        // sort(arr.begin(), arr.end());
 
         int l=0;
         int r=arr.size()-1;
