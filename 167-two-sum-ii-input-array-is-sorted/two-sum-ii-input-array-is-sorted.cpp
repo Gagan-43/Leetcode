@@ -1,29 +1,23 @@
 class Solution {
 public:
-    vector<int> twoSum(vector<int>& nums, int target) {
-        
-        vector<pair<int,int>>arr;
+    vector<int> twoSum(vector<int>& numbers, int target) {
+        int left = 0;
+        int right = numbers.size() - 1;
 
-        for(int i=0;i<nums.size();i++){
-            arr.push_back({nums[i],i});
-        }
+        while (left < right) {
+            int sum = numbers[left] + numbers[right];
 
-        // sort(arr.begin(), arr.end());
-
-        int l=0;
-        int r=arr.size()-1;
-
-        while(l<r){
-            if(arr[l].first+arr[r].first==target){
-                return {arr[l].second+1,arr[r].second+1};
+            if (sum == target) {
+                return {left + 1, right + 1};
             }
-            else if(arr[l].first+arr[r].first<target){
-                l++;
+            else if (sum > target) {
+                right--;
             }
-            else{
-                r--;
+            else {
+                left++;
             }
         }
+
         return {};
     }
 };
