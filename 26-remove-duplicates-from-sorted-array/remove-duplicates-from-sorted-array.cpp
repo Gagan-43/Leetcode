@@ -1,16 +1,21 @@
 class Solution {
 public:
     int removeDuplicates(vector<int>& nums) {
-        if(nums.size()==0){
-            return 0;
-        }
-        int k=1; // pehla element hamesha unique hoga
-        for(int i=1;i<nums.size();i++){ // i=1 se start karo
-            if(nums[i]!=nums[i-1]){     // current aur previous compare karo
-                nums[k]=nums[i];        // unique element ko k-th position pe daalo
-                k++;
+        int i = 0;
+        int count = 1;
+        int j = 1;
+
+        while (j < nums.size()) {
+            if (nums[j] == nums[j - 1]) {
+                j++;
+                continue;
+            } else {
+                nums[i + 1] = nums[j];
+                i++;
+                count++;
+                j++;
             }
         }
-        return k;
+        return count;
     }
 };
