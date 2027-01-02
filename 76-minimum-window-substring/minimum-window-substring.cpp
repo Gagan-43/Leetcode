@@ -19,7 +19,7 @@ public:
         int m = s.length();
         int n = t.length();
 
-        if (t.empty() || m > m) {
+        if (t.empty() || n > m) {
             return "";
         }
 
